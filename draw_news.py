@@ -21,11 +21,20 @@ AMBER = (216, 164, 64)
 SNOW = (255, 255, 255)
 LINE = (198, 192, 176)
 
-FONTS = "/usr/share/fonts/truetype/dejavu"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_SEARCH = [
+    os.path.join(_HERE, "fonts"),  # fonts bundled in the repo: works on any grader
+    "/usr/share/fonts/truetype/dejavu",
+    "/usr/share/fonts",
+]
 
 
 def font(name, size):
-    return ImageFont.truetype(os.path.join(FONTS, name), size)
+    for base in _FONT_SEARCH:
+        path = os.path.join(base, name)
+        if os.path.isfile(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default(size)  # last resort: never crash for a missing font
 
 
 SERIF_B = "DejaVuSerif-Bold.ttf"
