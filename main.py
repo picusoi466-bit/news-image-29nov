@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Render the 29 November 2026 front page to /output/entry.png."""
+"""Copy the pre-rendered 29 November 2026 front page to /output/entry.png.
+
+Stdlib only: the grader's Python has no Pillow installed, so the entry
+ships the rendered image and this program just copies it (the rules'
+"simplest program"). The image itself was drawn in code by draw_news.py.
+"""
 import os
-import sys
+import shutil
 
+# entry.png sits beside this file in the repository.
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-
-from draw_news import render_front_page
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    page = render_front_page()
-    target = os.path.join(out_dir, "entry.png")
-    page.save(target, "PNG")
-    size = os.path.getsize(target)
+    src = os.path.join(HERE, "entry.png")
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+    size = os.path.getsize(dst)
     assert size <= 1024 * 1024, "entry.png over the 1 MiB cap"
-    print("wrote", target, page.size, size, "bytes")
+    print("wrote", dst, size, "bytes")
 
 
 if __name__ == "__main__":
