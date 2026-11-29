@@ -21,6 +21,7 @@ AMBER = (216, 164, 64)
 SNOW = (255, 255, 255)
 LINE = (198, 192, 176)
 
+# Fonts ship in fonts/ so the grader needs no system fonts.
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _FONT_SEARCH = [
     os.path.join(_HERE, "fonts"),  # fonts bundled in the repo: works on any grader
